@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TiE Ottawa — Empowering Entrepreneurs</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Open+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'tie-red': '#E30613',
+            'tie-red-dark': '#B8050F',
+            'tie-navy': '#0A1F44',
+            'tie-navy-deep': '#060E22',
+            'tie-navy-mid': '#0D2A5A',
+            'tie-blue': '#1F5AA6',
+            'tie-dark': '#333333',
+            'tie-gray': '#777777',
+            'tie-light': '#F4F4F4',
+          },
+          fontFamily: {
+            'heading': ['Montserrat', 'Helvetica Neue', 'Arial', 'sans-serif'],
+            'body': ['Open Sans', 'Helvetica Neue', 'Arial', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Open Sans', 'Helvetica Neue', Arial, sans-serif; }
+
+    /* SVG noise texture for depth */
+    .noise-overlay::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Hero gradient background with image overlay */
+    .hero-bg {
+      position: relative;
+    }
+    .hero-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url('brand_assets/events/heroimage.png');
+      background-size: cover;
+      background-position: center 30%;
+      opacity: 0.18;
+      mix-blend-mode: luminosity;
+      z-index: 0;
+    }
+    .hero-bg::before {
+      background-image: none !important;
+    }
+    .hero-bg {
+      background:
+        linear-gradient(180deg, rgba(6,14,34,0.6) 0%, rgba(10,31,68,0.7) 40%, rgba(6,14,34,0.95) 100%),
+        radial-gradient(ellipse 80% 60% at 20% 80%, rgba(31,90,166,0.25) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 50% at 80% 20%, rgba(227,6,19,0.08) 0%, transparent 50%),
+        radial-gradient(ellipse 100% 80% at 50% 50%, rgba(10,31,68,1) 0%, rgba(6,14,34,1) 100%);
+    }
+
+    /* Stats section gradient */
+    .stats-bg {
+      background: linear-gradient(180deg, #060E22 0%, #0A1F44 50%, #060E22 100%);
+    }
+
+    /* Story section bg */
+    .story-bg {
+      background:
+        radial-gradient(ellipse 60% 50% at 30% 70%, rgba(31,90,166,0.15) 0%, transparent 60%),
+        linear-gradient(180deg, #060E22 0%, #0A1F44 100%);
+    }
+
+    /* Events section bg */
+    .events-bg {
+      background:
+        radial-gradient(ellipse 70% 60% at 70% 30%, rgba(31,90,166,0.12) 0%, transparent 60%),
+        linear-gradient(180deg, #0A1F44 0%, #060E22 100%);
+    }
+
+    /* CTA section bg */
+    .cta-bg {
+      background:
+        radial-gradient(ellipse 50% 50% at 20% 50%, rgba(227,6,19,0.06) 0%, transparent 50%),
+        linear-gradient(180deg, #060E22 0%, #0A1F44 100%);
+    }
+
+    /* Advantage section */
+    .advantage-bg {
+      background: linear-gradient(180deg, #0A1F44 0%, #0D2A5A 50%, #0A1F44 100%);
+    }
+
+    /* Button hover states */
+    .btn-primary {
+      background-color: #E30613;
+      color: white;
+      transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+    }
+    .btn-primary:hover {
+      background-color: #B8050F;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 16px rgba(227,6,19,0.35), 0 2px 6px rgba(227,6,19,0.2);
+    }
+    .btn-primary:active {
+      transform: translateY(0);
+      background-color: #9E040D;
+    }
+    .btn-primary:focus-visible {
+      outline: 2px solid #E30613;
+      outline-offset: 3px;
+    }
+
+    .btn-secondary {
+      border: 1.5px solid #E30613;
+      color: white;
+      background: transparent;
+      transition: background-color 0.2s ease, transform 0.15s ease, color 0.2s ease;
+    }
+    .btn-secondary:hover {
+      background-color: rgba(227,6,19,0.1);
+      transform: translateY(-1px);
+    }
+    .btn-secondary:active {
+      transform: translateY(0);
+      background-color: rgba(227,6,19,0.2);
+    }
+    .btn-secondary:focus-visible {
+      outline: 2px solid #E30613;
+      outline-offset: 3px;
+    }
+
+    /* Nav link hover */
+    .nav-link {
+      position: relative;
+      transition: color 0.2s ease;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: #E30613;
+      transition: width 0.25s cubic-bezier(0.33, 1, 0.68, 1);
+    }
+    .nav-link:hover { color: #E30613; }
+    .nav-link:hover::after { width: 100%; }
+    .nav-link:focus-visible {
+      outline: 2px solid #E30613;
+      outline-offset: 4px;
+      border-radius: 2px;
+    }
+
+    /* Stat card border glow */
+    .stat-card {
+      border: 2px solid rgba(227,6,19,0.5);
+      background: rgba(10,31,68,0.7);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 0 20px rgba(227,6,19,0.08), inset 0 1px 0 rgba(255,255,255,0.05);
+      transition: border-color 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+    }
+    .stat-card:hover {
+      border-color: rgba(227,6,19,0.9);
+      transform: translateY(-2px);
+      box-shadow: 0 0 30px rgba(227,6,19,0.15), inset 0 1px 0 rgba(255,255,255,0.05);
+    }
+
+    /* Image placeholder styling */
+    .img-placeholder {
+      background: linear-gradient(135deg, #172d52 0%, #0f2240 50%, #172d52 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,0.35);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 8px;
+    }
+
+    /* Event card */
+    .event-card {
+      background: rgba(10,31,68,0.5);
+      border: 1px solid rgba(255,255,255,0.08);
+      backdrop-filter: blur(8px);
+      transition: transform 0.25s cubic-bezier(0.33, 1, 0.68, 1), border-color 0.25s ease;
+    }
+    .event-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(227,6,19,0.4);
+    }
+
+    /* Advantage card */
+    .advantage-card {
+      background: rgba(6,14,34,0.6);
+      border: 1px solid rgba(255,255,255,0.08);
+      backdrop-filter: blur(8px);
+      transition: transform 0.25s cubic-bezier(0.33, 1, 0.68, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .advantage-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(227,6,19,0.3);
+      box-shadow: 0 8px 32px rgba(227,6,19,0.1);
+    }
+
+    /* Sponsor logo */
+    .sponsor-logo {
+      background: rgba(255,255,255,0.95);
+      border-radius: 12px;
+      padding: 12px 20px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .sponsor-logo:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 20px rgba(227,6,19,0.15);
+    }
+
+    /* Underline accent for headings */
+    .red-underline {
+      position: relative;
+      display: inline-block;
+    }
+    .red-underline::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: #E30613;
+      border-radius: 2px;
+    }
+
+    /* Scroll-triggered reveal via IntersectionObserver (JS) */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s cubic-bezier(0.33, 1, 0.68, 1), transform 0.6s cubic-bezier(0.33, 1, 0.68, 1);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Mobile menu */
+    .mobile-menu {
+      transform: translateX(100%);
+      transition: transform 0.3s cubic-bezier(0.33, 1, 0.68, 1);
+    }
+    .mobile-menu.open {
+      transform: translateX(0);
+    }
+
+    /* Footer link hover */
+    .footer-link {
+      transition: color 0.2s ease;
+    }
+    .footer-link:hover {
+      color: #E30613;
+    }
+    .footer-link:focus-visible {
+      outline: 2px solid #E30613;
+      outline-offset: 2px;
+    }
+
+    /* Heading tracking */
+    h1, h2, h3 { letter-spacing: -0.03em; }
+    p, li { line-height: 1.7; }
+
+    /* Arrow icon animation */
+    .arrow-icon {
+      transition: transform 0.2s ease;
+    }
+    a:hover .arrow-icon,
+    button:hover .arrow-icon {
+      transform: translateX(3px);
+    }
+  </style>
+</head>
+<body class="bg-tie-navy-deep text-white overflow-x-hidden">
+
+  <!-- ========== HEADER / NAVIGATION ========== -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-tie-navy-deep/90 backdrop-blur-md border-b border-white/5">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 flex items-center justify-between h-16 lg:h-18">
+      <!-- Logo -->
+      <a href="#" class="flex-shrink-0" aria-label="TiE Ottawa Home">
+        <img src="brand_assets/logo.png" alt="TiE Ottawa" class="h-10 lg:h-12 w-auto">
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden lg:flex items-center gap-8" aria-label="Main navigation">
+        <a href="#about" class="nav-link text-sm font-body font-medium text-white/80">About</a>
+        <a href="#why-join" class="nav-link text-sm font-body font-medium text-white/80">Why Join TiE</a>
+        <a href="#events" class="nav-link text-sm font-body font-medium text-white/80">Events</a>
+        <a href="#sponsors" class="nav-link text-sm font-body font-medium text-white/80">Sponsors</a>
+        <a href="#contact" class="nav-link text-sm font-body font-medium text-white/80">Contact</a>
+      </nav>
+
+      <!-- Desktop CTAs -->
+      <div class="hidden lg:flex items-center gap-3">
+        <a href="#" class="btn-secondary px-5 py-2 rounded text-sm font-heading font-semibold">Become a Member</a>
+        <a href="#" class="px-4 py-2 rounded text-sm font-heading font-medium text-white/70 hover:text-white transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-tie-red focus-visible:outline-offset-2">Log In</a>
+      </div>
+
+      <!-- Mobile Hamburger -->
+      <button id="mobileMenuBtn" class="lg:hidden p-2 text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-tie-red" aria-label="Toggle menu">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="mobile-menu fixed top-16 right-0 bottom-0 w-72 bg-tie-navy-deep/98 backdrop-blur-lg border-l border-white/5 p-6 lg:hidden z-50">
+      <nav class="flex flex-col gap-4">
+        <a href="#about" class="text-base font-body text-white/80 hover:text-tie-red transition-colors py-2">About</a>
+        <a href="#why-join" class="text-base font-body text-white/80 hover:text-tie-red transition-colors py-2">Why Join TiE</a>
+        <a href="#events" class="text-base font-body text-white/80 hover:text-tie-red transition-colors py-2">Events</a>
+        <a href="#sponsors" class="text-base font-body text-white/80 hover:text-tie-red transition-colors py-2">Sponsors</a>
+        <a href="#contact" class="text-base font-body text-white/80 hover:text-tie-red transition-colors py-2">Contact</a>
+        <hr class="border-white/10 my-2">
+        <a href="#" class="btn-primary px-5 py-2.5 rounded text-sm font-heading font-semibold text-center">Become a Member</a>
+        <a href="#" class="text-sm font-heading text-white/60 hover:text-white transition-colors text-center py-2">Log In</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ========== HERO SECTION ========== -->
+  <section class="hero-bg noise-overlay relative min-h-screen flex items-center pt-16">
+    <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 w-full py-20 lg:py-32">
+      <div class="max-w-3xl">
+        <h1 class="font-heading font-black text-4xl sm:text-5xl lg:text-6xl xl:text-7xl leading-[1.08] tracking-tight text-white mb-6">
+          EMPOWERING<br>
+          <span class="text-white/90">ENTREPRENEURS IN</span><br>
+          <span class="text-white">OTTAWA AND BEYOND</span>
+        </h1>
+        <div class="flex flex-wrap items-center gap-4 mt-8">
+          <a href="#" class="btn-primary px-7 py-3 rounded text-sm font-heading font-bold uppercase tracking-wide">
+            Become a Member
+          </a>
+          <a href="#events" class="group text-sm font-heading font-semibold text-white/70 hover:text-white transition-colors duration-200 flex items-center gap-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-tie-red focus-visible:outline-offset-2">
+            Explore Upcoming Events
+            <svg class="w-4 h-4 arrow-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+    <!-- Decorative gradient orbs -->
+    <div class="absolute bottom-0 left-0 w-full h-32 bg-gradient-to-t from-tie-navy-deep to-transparent z-10"></div>
+  </section>
+
+  <!-- ========== STATS BAR ========== -->
+  <section class="stats-bg noise-overlay relative py-16 lg:py-20">
+    <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6">
+        <!-- Stat 1 -->
+        <div class="stat-card rounded-lg p-6 lg:p-8 text-center">
+          <div class="font-heading font-black text-3xl lg:text-4xl text-white mb-1">25,000</div>
+          <div class="font-body text-sm text-white/50 uppercase tracking-wider">Startups</div>
+        </div>
+        <!-- Stat 2 -->
+        <div class="stat-card rounded-lg p-6 lg:p-8 text-center">
+          <div class="font-heading font-black text-3xl lg:text-4xl text-white mb-1">61</div>
+          <div class="font-body text-sm text-white/50 uppercase tracking-wider">Chapters</div>
+        </div>
+        <!-- Stat 3 -->
+        <div class="stat-card rounded-lg p-6 lg:p-8 text-center">
+          <div class="font-heading font-black text-3xl lg:text-4xl text-white mb-1">13</div>
+          <div class="font-body text-sm text-white/50 uppercase tracking-wider">Countries</div>
+        </div>
+        <!-- Stat 4 -->
+        <div class="stat-card rounded-lg p-6 lg:p-8 text-center">
+          <div class="font-heading font-black text-3xl lg:text-4xl text-white mb-1">10,000+</div>
+          <div class="font-body text-sm text-white/50 uppercase tracking-wider">Attendees</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== OUR STORY SECTION ========== -->
+  <section id="about" class="story-bg noise-overlay relative py-20 lg:py-28">
+    <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+        <!-- Images Grid -->
+        <div class="relative">
+          <div class="grid grid-cols-2 gap-4">
+            <div class="rounded-lg aspect-[4/3] overflow-hidden border border-white/10"><img src="brand_assets/events/1771985501080.jpeg" alt="TiE Ottawa Speaker Presentation" class="w-full h-full object-cover"></div>
+            <div class="rounded-lg aspect-[4/3] overflow-hidden border border-white/10 mt-8"><img src="brand_assets/events/1762544175753.jpeg" alt="TiECon Canada 2025" class="w-full h-full object-cover"></div>
+            <div class="rounded-lg aspect-[4/3] overflow-hidden border border-white/10 -mt-4"><img src="brand_assets/events/1769641398284.jpeg" alt="TiE Ottawa Fireside Chat" class="w-full h-full object-cover"></div>
+            <div class="rounded-lg aspect-[4/3] overflow-hidden border border-white/10 mt-4"><img src="brand_assets/events/1769573264829.jpeg" alt="TiE Ottawa Community and Networking" class="w-full h-full object-cover"></div>
+          </div>
+          <!-- Red accent dot -->
+          <div class="absolute -bottom-3 -left-3 w-16 h-16 bg-tie-red/20 rounded-full blur-xl"></div>
+        </div>
+
+        <!-- Text Content -->
+        <div class="fade-up">
+          <p class="font-body text-sm text-tie-red font-semibold uppercase tracking-widest mb-4">Our Story</p>
+          <h2 class="font-heading font-extrabold text-3xl lg:text-4xl xl:text-5xl leading-tight text-white mb-6">
+            Empowering<br>
+            Entrepreneurs<br>
+            Through TiE
+          </h2>
+          <p class="font-body text-base lg:text-lg text-white/60 mb-4 leading-relaxed">
+            TiE is a nonprofit network devoted to entrepreneurs in all industries, at all stages, from founders throughout the entrepreneurial lifecycle.
+          </p>
+          <a href="#" class="inline-flex items-center gap-2 btn-primary px-6 py-3 rounded text-sm font-heading font-bold mt-4">
+            Learn More
+            <svg class="w-4 h-4 arrow-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== EVENTS SECTION ========== -->
+  <section id="events" class="events-bg noise-overlay relative py-20 lg:py-28">
+    <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-8">
+      <!-- Events Header -->
+      <div class="grid lg:grid-cols-2 gap-8 lg:gap-16 mb-16">
+        <div class="fade-up">
+          <h2 class="font-heading font-black text-3xl lg:text-4xl xl:text-5xl leading-tight text-white uppercase">
+            Where Ideas<br>Meets Actions
+          </h2>
+        </div>
+        <div class="fade-up flex items-end">
+          <p class="font-body text-base lg:text-lg text-white/50 leading-relaxed">
+            Join Us for a Series of High-Impact Entrepreneurial Events and Forums
+          </p>
+        </div>
+      </div>
+
+      <!-- Events Grid — Large image left, cards stacked right -->
+      <div class="grid lg:grid-cols-2 gap-6">
+        <!-- Left: Large image -->
+        <div class="rounded-xl aspect-[4/3] lg:aspect-auto lg:min-h-[480px] overflow-hidden border border-white/10"><img src="https://tieottawa.org/wp-content/uploads/2025/09/Monthly-Event-Poster-for-Website-576-x-576-px-1.png" alt="TiE Ottawa Monthly Event" class="w-full h-full object-cover"></div>
+
+        <!-- Right: Stacked event items -->
+        <div class="flex flex-col gap-6">
+          <!-- Upcoming Events -->
+          <div class="event-card rounded-xl overflow-hidden">
+            <div class="aspect-[16/8] overflow-hidden"><img src="https://tieottawa.org/wp-content/uploads/2025/08/Monthly-Event-Poster-for-Website-576-x-576-px-2.png" alt="Upcoming TiE Ottawa Event" class="w-full h-full object-cover"></div>
+            <div class="p-5">
+              <h3 class="font-heading font-bold text-lg mb-1">
+                <span class="red-underline">Upcoming Events</span>
+              </h3>
+              <p class="font-body text-sm text-white/50 leading-relaxed mt-3">
+                Discover upcoming networking events, workshops, and pitch competitions designed to accelerate your growth.
+              </p>
+            </div>
+          </div>
+
+          <!-- Past + Flagship row -->
+          <div class="grid grid-cols-2 gap-6">
+            <div class="event-card rounded-xl p-5">
+              <h3 class="font-heading font-bold text-lg mb-1">
+                <span class="red-underline">Past Events</span>
+              </h3>
+              <p class="font-body text-sm text-white/50 leading-relaxed mt-3">
+                Showcasing successful past events, partnerships, and entrepreneurial achievements.
+              </p>
+            </div>
+            <div class="event-card rounded-xl p-5">
+              <h3 class="font-heading font-bold text-lg mb-1">
+                <span class="red-underline">Flagship Events</span>
+              </h3>
+              <p class="font-body text-sm text-white/50 leading-relaxed mt-3">
+                Our signature events bringing together the best minds in entrepreneurship and innovation.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== START YOUR JOURNEY CTA ========== -->
+  <section class="cta-bg noise-overlay relative py-20 lg:py-28">
+    <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+        <!-- Left Text -->
+        <div class="fade-up">
+          <h2 class="font-heading font-extrabold text-3xl lg:text-4xl xl:text-5xl leading-tight text-white mb-6">
+            Start your<br>
+            Entrepreneurial<br>
+            Journey with TiE<br>
+            Ottawa
+          </h2>
+          <p class="font-body text-base lg:text-lg text-white/50 leading-relaxed mb-8">
+            TiE Ottawa empowers entrepreneurs and supports SMEs and startups through mentorship, funding, and education — unlocking your growth and success.
+          </p>
+          <a href="#" class="btn-primary px-7 py-3 rounded text-sm font-heading font-bold uppercase tracking-wide inline-block">
+            Become a Member
+          </a>
+        </div>
+
+        <!-- Right - Take Action -->
+        <div class="fade-up relative">
+          <div class="rounded-xl aspect-[4/3] mb-6 overflow-hidden border border-white/10"><img src="https://tieottawa.org/wp-content/uploads/2025/05/Parliament-Hill-city-scape-credit-Ottawa-Tourism.webp" alt="Parliament Hill, Ottawa" class="w-full h-full object-cover"></div>
+          <div class="text-center lg:text-right">
+            <p class="font-heading font-black text-4xl lg:text-5xl text-white leading-tight">
+              Take Action<br><span class="text-tie-red">NOW!</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== WHY JOIN / ADVANTAGE SECTION ========== -->
+  <section id="why-join" class="advantage-bg noise-overlay relative py-20 lg:py-28">
+    <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 text-center">
+      <div class="fade-up mb-4">
+        <p class="font-body text-sm text-tie-red font-semibold uppercase tracking-widest">Why Join TiE Ottawa</p>
+      </div>
+      <h2 class="font-heading font-black text-3xl lg:text-4xl xl:text-5xl text-white mb-16">
+        Discover the TiE Ottawa Advantage
+      </h2>
+
+      <div class="grid md:grid-cols-3 gap-6 lg:gap-8">
+        <!-- Card 1 -->
+        <a href="#" class="advantage-card rounded-xl p-8 lg:p-10 text-left group">
+          <div class="w-12 h-12 bg-tie-red/15 rounded-lg flex items-center justify-center mb-6">
+            <svg class="w-6 h-6 text-tie-red" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m13.5-9a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z"/></svg>
+          </div>
+          <h3 class="font-heading font-bold text-lg text-white mb-3 flex items-center gap-2">
+            Expert Mentoring
+            <svg class="w-4 h-4 text-tie-red arrow-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+          </h3>
+          <p class="font-body text-sm text-white/45 leading-relaxed">
+            Connect with seasoned entrepreneurs and industry leaders who guide you through every stage of your journey.
+          </p>
+        </a>
+
+        <!-- Card 2 -->
+        <a href="#" class="advantage-card rounded-xl p-8 lg:p-10 text-left group" style="transition-delay: 0.1s">
+          <div class="w-12 h-12 bg-tie-red/15 rounded-lg flex items-center justify-center mb-6">
+            <svg class="w-6 h-6 text-tie-red" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/></svg>
+          </div>
+          <h3 class="font-heading font-bold text-lg text-white mb-3 flex items-center gap-2">
+            Networking Opportunities
+            <svg class="w-4 h-4 text-tie-red arrow-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+          </h3>
+          <p class="font-body text-sm text-white/45 leading-relaxed">
+            Access exclusive events and a global network of 61 chapters across 13 countries for partnerships and growth.
+          </p>
+        </a>
+
+        <!-- Card 3 -->
+        <a href="#" class="advantage-card rounded-xl p-8 lg:p-10 text-left group" style="transition-delay: 0.2s">
+          <div class="w-12 h-12 bg-tie-red/15 rounded-lg flex items-center justify-center mb-6">
+            <svg class="w-6 h-6 text-tie-red" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+          </div>
+          <h3 class="font-heading font-bold text-lg text-white mb-3 flex items-center gap-2">
+            Innovative Education Programs
+            <svg class="w-4 h-4 text-tie-red arrow-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+          </h3>
+          <p class="font-body text-sm text-white/45 leading-relaxed">
+            Engage in workshops, accelerators, and educational programs designed to sharpen your entrepreneurial skills.
+          </p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== SPONSORS SECTION ========== -->
+  <section id="sponsors" class="relative py-16 lg:py-20 bg-tie-navy-deep noise-overlay border-t border-white/5">
+    <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 text-center">
+      <h2 class="font-heading font-black text-2xl lg:text-3xl text-white mb-10 uppercase tracking-wide">
+        Our Sponsors
+      </h2>
+      <div class="flex flex-wrap items-center justify-center gap-8 lg:gap-12">
+        <a href="https://welchllp.com/" target="_blank" rel="noopener" class="sponsor-logo block focus-visible:outline focus-visible:outline-2 focus-visible:outline-tie-red">
+          <img src="https://tieottawa.org/wp-content/uploads/2025/07/WelchLLP_logo.webp" alt="Welch LLP" class="h-10 lg:h-14 w-auto">
+        </a>
+        <a href="https://seoplus.com/" target="_blank" rel="noopener" class="sponsor-logo block focus-visible:outline focus-visible:outline-2 focus-visible:outline-tie-red">
+          <img src="brand_assets/sponsors/seoplus.png" alt="SEOplus+" class="h-10 lg:h-14 w-auto">
+        </a>
+        <a href="https://www.oakwood.ca/" target="_blank" rel="noopener" class="sponsor-logo block focus-visible:outline focus-visible:outline-2 focus-visible:outline-tie-red">
+          <img src="https://tieottawa.org/wp-content/uploads/2025/09/OakWoodLogo-01-scaled.png" alt="OakWood" class="h-10 lg:h-14 w-auto">
+        </a>
+        <a href="https://www.hertfordadvisors.com/" target="_blank" rel="noopener" class="sponsor-logo block focus-visible:outline focus-visible:outline-2 focus-visible:outline-tie-red">
+          <img src="https://tieottawa.org/wp-content/uploads/2025/10/hertford_logo.png" alt="Hertford Advisors" class="h-10 lg:h-14 w-auto">
+        </a>
+        <a href="https://carleton.ca/tim/" target="_blank" rel="noopener" class="sponsor-logo block focus-visible:outline focus-visible:outline-2 focus-visible:outline-tie-red">
+          <img src="brand_assets/sponsors/tim.png" alt="Carleton TIM" class="h-10 lg:h-14 w-auto">
+        </a>
+        <a href="https://www.uottawa.ca/study/career-experiential-learning/coop" target="_blank" rel="noopener" class="sponsor-logo block focus-visible:outline focus-visible:outline-2 focus-visible:outline-tie-red">
+          <img src="brand_assets/sponsors/uottawa.png" alt="uOttawa Co-op" class="h-10 lg:h-14 w-auto">
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer id="contact" class="bg-tie-navy-deep border-t border-white/5 pt-16 pb-8">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="grid md:grid-cols-3 gap-12 lg:gap-16 mb-12">
+        <!-- Col 1: Logo + tagline -->
+        <div>
+          <img src="brand_assets/logo.png" alt="TiE Ottawa" class="h-16 w-auto mb-4">
+          <p class="font-body text-sm text-white/40 leading-relaxed">
+            Fostering entrepreneurship in Ottawa through mentoring, networking, and education since the inception of TiE Global.
+          </p>
+        </div>
+
+        <!-- Col 2: Explore -->
+        <div>
+          <h4 class="font-heading font-bold text-sm text-white uppercase tracking-wider mb-4">Explore</h4>
+          <ul class="space-y-2">
+            <li><a href="#about" class="footer-link font-body text-sm text-white/40">About</a></li>
+            <li><a href="#events" class="footer-link font-body text-sm text-white/40">Events</a></li>
+            <li><a href="#why-join" class="footer-link font-body text-sm text-white/40">Why Join TiE</a></li>
+            <li><a href="#sponsors" class="footer-link font-body text-sm text-white/40">Sponsors</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 3: Address -->
+        <div>
+          <h4 class="font-heading font-bold text-sm text-white uppercase tracking-wider mb-4">Address</h4>
+          <p class="font-body text-sm text-white/40 leading-relaxed">
+            Ottawa, Ontario<br>
+            Canada
+          </p>
+          <div class="flex gap-4 mt-6">
+            <!-- Social icons -->
+            <a href="#" class="w-9 h-9 rounded-full border border-white/10 flex items-center justify-center text-white/40 hover:text-tie-red hover:border-tie-red/40 transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-tie-red" aria-label="LinkedIn">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            </a>
+            <a href="#" class="w-9 h-9 rounded-full border border-white/10 flex items-center justify-center text-white/40 hover:text-tie-red hover:border-tie-red/40 transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-tie-red" aria-label="Twitter / X">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a href="#" class="w-9 h-9 rounded-full border border-white/10 flex items-center justify-center text-white/40 hover:text-tie-red hover:border-tie-red/40 transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-tie-red" aria-label="Instagram">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Copyright -->
+      <div class="border-t border-white/5 pt-6">
+        <p class="font-body text-xs text-white/30 text-center">
+          Copyright 2026 TiE Ottawa | Technology | Entrepreneurship | Mentorship
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========== SCRIPTS ========== -->
+  <script>
+    // Mobile menu toggle
+    const menuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    let menuOpen = false;
+    menuBtn.addEventListener('click', () => {
+      menuOpen = !menuOpen;
+      mobileMenu.classList.toggle('open', menuOpen);
+    });
+    // Close menu on link click
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        menuOpen = false;
+        mobileMenu.classList.remove('open');
+      });
+    });
+
+    // Header scroll effect
+    const header = document.querySelector('header');
+    let lastScroll = 0;
+    window.addEventListener('scroll', () => {
+      const currentScroll = window.pageYOffset;
+      if (currentScroll > 100) {
+        header.style.boxShadow = '0 4px 24px rgba(0,0,0,0.3)';
+      } else {
+        header.style.boxShadow = 'none';
+      }
+      lastScroll = currentScroll;
+    }, { passive: true });
+  </script>
+</body>
+</html>
